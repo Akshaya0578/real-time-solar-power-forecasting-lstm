@@ -39,11 +39,13 @@ This project addresses both challenges through:
 ---
 
 ## Repository Structure
+
 ```text
-├── src/
-│   ├── data_preprocessing.py   # Sensor log cleaning & dynamic daylight windowing (theta = 2h)
-│   ├── train_online_lstm.py    # 3-layer stacked LSTM batch training & online adaptation loop
-│   └── evaluate.py             # Daylight-masked NMAE, MAPE, RMSE, and R^2 evaluation
-├── results/                    # Architecture diagrams, loss curves, and benchmark comparisons
+├── lstmdataimport.py          # Sensor log loading, column mapping & cleaning
+├── lstmdynamicwindowing.py    # Dynamic sunrise–sunset daylight windowing (theta = 2h)
+├── lstmtraintestsplit.py      # Min-Max normalization & 128-step sliding window creation
+├── lstmmodeltraining.py       # 3-layer stacked LSTM initial batch training (300 epochs)
+├── lstmimplementation.py      # Full end-to-end batch training & online learning stream loop
+├── lstmmodelevaluation.py     # Daylight-masked NMAE, MAPE, RMSE, and R^2 evaluation
 ├── requirements.txt
 └── README.md
